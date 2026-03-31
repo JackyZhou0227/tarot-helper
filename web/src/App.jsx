@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useState, useRef } from 'react';
 import { motion } from 'framer-motion';
 import { Moon, Star } from 'lucide-react';
 import './App.css';
@@ -26,6 +26,7 @@ function App() {
   const [revealedCards, setRevealedCards] = useState([]);
   const [isStreaming, setIsStreaming] = useState(false);
   const [streamingResult, setStreamingResult] = useState('');
+  const streamingStartedRef = useRef(false);
 
   // 抽取塔罗牌
   const drawCards = async () => {
@@ -41,46 +42,43 @@ function App() {
     setShowCards(true);
     setRevealedCards([]);
     setStreamingResult('');
+    streamingStartedRef.current = false;
 
     try {
       // 调用API获取卡牌
       const backendCards = await getBasicCards();
-      
+
       // 将后端返回的卡牌转换为前端显示格式
       const selectedCards = backendCards.map(card => ({
         tarot: card.tarot,
         upright: card.upright
       }));
-      
+
       setDrawnCards(selectedCards);
-      
+
       // 逐个翻开卡牌
       selectedCards.forEach((_, index) => {
         setTimeout(() => {
           setRevealedCards(prev => [...prev, index]);
         }, 1000 + index * 800);
       });
-      
+
       // 等待所有卡牌翻转完成后调用占卜API
       setTimeout(async () => {
         try {
-          // 保持loading状态，显示等待提示
-          // setIsLoading(true); // 已经在开始时设置了
-          
-          // 短暂延迟后开始流式输出
-          setTimeout(() => {
-            setIsStreaming(true);
-            setIsLoading(false); // 开始流式输出时取消loading状态
-          }, 1000);
-          
           const result = await performDivination(
             question,
             backendCards,
             (streamData) => {
+              if (!streamingStartedRef.current) {
+                streamingStartedRef.current = true;
+                setIsStreaming(true);
+                setIsLoading(false);
+              }
               setStreamingResult(streamData);
             }
           );
-          
+
           setResult(result);
           setIsStreaming(false);
         } catch (error) {
@@ -90,7 +88,7 @@ function App() {
           setIsLoading(false);
         }
       }, 4000);
-      
+
     } catch (error) {
       console.error('抽卡失败:', error);
       setResult('抽卡过程中出现了问题，请稍后再试。');
@@ -109,12 +107,13 @@ function App() {
     setIsLoading(false);
     setIsStreaming(false);
     setStreamingResult('');
+    streamingStartedRef.current = false;
   };
 
   return (
     <div className="App">
       <StarField />
-      
+
       <motion.div
         initial={{ opacity: 0, y: -50 }}
         animate={{ opacity: 1, y: 0 }}
@@ -147,14 +146,14 @@ function App() {
               revealedCards={revealedCards}
               question={question}
             />
-            
+
             <DivinationResult
               isLoading={isLoading}
               isStreaming={isStreaming}
               result={result}
               streamingResult={streamingResult}
             />
-            
+
             {result && !isLoading && !isStreaming && (
               <motion.div
                 className="reset-container"
