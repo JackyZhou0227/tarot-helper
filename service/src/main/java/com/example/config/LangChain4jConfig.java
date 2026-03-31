@@ -28,34 +28,31 @@ public class LangChain4jConfig {
     @Value("${langchain4j.open-ai.chat-model.temperature}")
     private Double temperature;
 
-    @Value("${langchain4j.open-ai.chat-model.max-tokens}")
-    private Integer maxTokens;
-
     @Bean
     public ChatLanguageModel chatLanguageModel() {
-        return OpenAiChatModel.builder()
+        OpenAiChatModel.OpenAiChatModelBuilder builder = OpenAiChatModel.builder()
                 .apiKey(apiKey)
                 .baseUrl(baseUrl)
                 .modelName(modelName)
                 .temperature(temperature)
-                .maxTokens(maxTokens)
                 .timeout(Duration.ofSeconds(60))
                 .logRequests(true)
-                .logResponses(true)
-                .build();
+                .logResponses(true);
+        
+        return builder.build();
     }
 
     @Bean
     public StreamingChatLanguageModel streamingChatLanguageModel() {
-        return OpenAiStreamingChatModel.builder()
+        OpenAiStreamingChatModel.OpenAiStreamingChatModelBuilder builder = OpenAiStreamingChatModel.builder()
                 .apiKey(apiKey)
                 .baseUrl(baseUrl)
                 .modelName(modelName)
                 .temperature(temperature)
-                .maxTokens(maxTokens)
                 .timeout(Duration.ofSeconds(60))
                 .logRequests(true)
-                .logResponses(true)
-                .build();
+                .logResponses(true);
+        
+        return builder.build();
     }
 }

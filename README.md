@@ -32,7 +32,7 @@
 ### 🔧 技术特色
 
 - **🏗️ 可扩展架构**：模块化设计，方便添加新牌阵或功能（持续开发中）
-- **🔒 隐私保护**：本地AI处理，保护用户隐私数据
+- **🔄 多模型支持**：支持 OpenRouter、SiliconFlow 等多种模型服务商
 - **⚡ 高性能**：快速响应，流畅的用户交互体验
 
 ## 技术栈
@@ -40,8 +40,8 @@
 ### 后端
 
 - **Spring Boot 3.x** - 现代化Java企业级应用框架
-- **Spring AI** - AI大语言模型集成框架
-- **Ollama** - 本地大语言模型服务
+- **LangChain4j** - Java LLM 应用开发框架
+- **OpenAI 兼容 API** - 支持 OpenRouter、SiliconFlow 等多种模型服务商
 - **Gradle** - 项目构建和依赖管理工具
 - **RESTful API** - 标准化的API接口设计
 
@@ -59,7 +59,7 @@
 
 - Java 17+
 - Node.js 16+
-- Ollama（用于本地AI模型）
+- OpenAI 兼容 API Key（如 OpenRouter、SiliconFlow 等）
 
 ### 安装步骤
 
@@ -69,28 +69,38 @@
    cd tarot-helper
    ```
 
-2. **启动后端服务**
+2. **配置环境变量**
+   
+   设置你的 API Key 环境变量（以 OpenRouter 为例）：
+   
+   **Windows PowerShell:**
+   ```powershell
+   # 永久设置（推荐）
+   [Environment]::SetEnvironmentVariable("OPENROUTER_API_KEY", "你的API Key", "User")
+   
+   # 或临时设置
+   $env:OPENROUTER_API_KEY = "你的API Key"
+   ```
+   
+   **Linux/macOS:**
+   ```bash
+   export OPENROUTER_API_KEY="你的API Key"
+   ```
+
+3. **启动后端服务**
    ```bash
    cd service
    ./gradlew bootRun
    ```
-   后端服务将在 `http://localhost:8080` 启动
+   后端服务将在 `http://localhost:8888` 启动
 
-3. **启动前端服务**
+4. **启动前端服务**
    ```bash
    cd web
    npm install
    npm run dev
    ```
    前端服务将在 `http://localhost:5173` 启动
-
-4. **配置Ollama**
-   ```bash
-   # 安装并启动Ollama
-   ollama serve
-   # 下载推荐模型
-   ollama pull llama2
-   ```
 
 ### 访问应用
 
@@ -115,35 +125,31 @@ tarot-helper/
 
 ## 技术介绍
 
-### Ollama
+### LangChain4j
 
-Ollama是一个简化大型语言模型本地部署的工具，支持macOS、Windows、Linux和Docker，有着丰富的模型库，包括Meta llama、Google
-Gemma、阿里千问大模型等各种主流大模型，可以快速将模型部署到对应系统，不再需要为token付费。
+LangChain4j 是一个 Java 版本的 LangChain 框架，用于构建 LLM 应用。它提供了统一的 API 接口，支持多种模型服务商。
 
-Spring AI集成了Ollama，可以让Java开发者在Spring Boot项目中也能快速使用Ollama。
+本项目使用 LangChain4j 的 OpenAI 兼容模块，可以轻松切换不同的模型服务商：
 
-可在yml进行配置，指定Ollama的地址或指定模型
+- **OpenRouter** - 多模型聚合平台，支持 GPT-4、Claude、Gemini、DeepSeek 等
+- **SiliconFlow** - 国内模型聚合平台，支持 GLM、Qwen 等
+- **OpenAI** - 官方 API
+- 其他 OpenAI 兼容的服务
+
+配置示例（application-dev.yml）：
 
 ```yaml
-spring:
-  ai:
-    ollama:
-      # Ollama的默认端口号是11434
-      base-url: http://localhost:11434
-      # 指定要使用的模型名称
-      chat:
-        model: your_model_name
+langchain4j:
+  open-ai:
+    chat-model:
+      api-key: ${OPENROUTER_API_KEY}
+      base-url: https://openrouter.ai/api/v1
+      model-name: openai/gpt-4o
+      temperature: 0.7
+      max-tokens: 1000
 ```
 
-## 贡献
-
-欢迎贡献代码！请遵循以下步骤：
-
-1. Fork 本项目
-2. 创建特性分支 (`git checkout -b feature/AmazingFeature`)
-3. 提交更改 (`git commit -m 'Add some AmazingFeature'`)
-4. 推送到分支 (`git push origin feature/AmazingFeature`)
-5. 开启 Pull Request
+只需修改 `base-url` 和 `model-name` 即可切换不同的模型服务商。
 
 ## 作者
 

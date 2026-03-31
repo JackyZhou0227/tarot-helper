@@ -5,11 +5,10 @@ server:
 langchain4j:
     open-ai:
         chat-model:
-            api-key: ${SILICONFLOW_API_KEY}
-            base-url: https://api.siliconflow.cn/v1
-            model-name: THUDM/GLM-Z1-9B-0414
+            api-key: ${OPENROUTER_API_KEY}
+            base-url: https://openrouter.ai/api/v1
+            model-name: nvidia/nemotron-3-super-120b-a12b:free
             temperature: 0.7
-            max-tokens: 1000
             log-requests: true
             log-responses: true
 
