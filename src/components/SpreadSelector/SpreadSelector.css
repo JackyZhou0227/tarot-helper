@@ -1,0 +1,99 @@
+.spread-selector-container {
+  margin-bottom: 2rem;
+}
+
+.spread-selector-title {
+  font-size: 1.2rem;
+  color: rgba(218, 165, 32, 0.9);
+  margin-bottom: 1rem;
+  text-align: center;
+  text-shadow: 0 0 10px rgba(218, 165, 32, 0.5);
+  letter-spacing: 2px;
+}
+
+.spread-options {
+  display: flex;
+  gap: 1rem;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+
+.spread-option {
+  position: relative;
+  padding: 1.2rem 1.5rem;
+  background: linear-gradient(145deg, rgba(75, 0, 130, 0.2), rgba(138, 43, 226, 0.1));
+  border: 1px solid rgba(138, 43, 226, 0.3);
+  border-radius: 12px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  min-width: 180px;
+}
+
+.spread-option:hover {
+  border-color: rgba(218, 165, 32, 0.6);
+  background: linear-gradient(145deg, rgba(75, 0, 130, 0.3), rgba(138, 43, 226, 0.2));
+  box-shadow: 0 0 20px rgba(218, 165, 32, 0.2);
+}
+
+.spread-option.selected {
+  border-color: rgba(218, 165, 32, 0.8);
+  background: linear-gradient(145deg, rgba(218, 165, 32, 0.15), rgba(75, 0, 130, 0.25));
+  box-shadow: 0 0 25px rgba(218, 165, 32, 0.3);
+}
+
+.spread-option-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 0.5rem;
+}
+
+.spread-name {
+  font-size: 1.1rem;
+  font-weight: 600;
+  color: rgba(255, 255, 255, 0.95);
+}
+
+.spread-card-count {
+  font-size: 0.8rem;
+  color: rgba(218, 165, 32, 0.7);
+  background: rgba(218, 165, 32, 0.1);
+  padding: 0.2rem 0.5rem;
+  border-radius: 4px;
+}
+
+.spread-description {
+  font-size: 0.85rem;
+  color: rgba(255, 255, 255, 0.6);
+  margin: 0;
+  line-height: 1.4;
+}
+
+.spread-selected-indicator {
+  position: absolute;
+  top: -8px;
+  right: -8px;
+  width: 24px;
+  height: 24px;
+  background: linear-gradient(135deg, #daa520, #b8860b);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #1a0a2e;
+  font-size: 12px;
+  box-shadow: 0 0 15px rgba(218, 165, 32, 0.6);
+}
+
+/* 响应式 */
+@media (max-width: 600px) {
+  .spread-options {
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .spread-option {
+    width: 100%;
+    max-width: 280px;
+  }
+}

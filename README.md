@@ -37,119 +37,50 @@
 
 ## 技术栈
 
-### 后端
-
-- **Spring Boot 3.x** - 现代化Java企业级应用框架
-- **LangChain4j** - Java LLM 应用开发框架
-- **OpenAI 兼容 API** - 支持 OpenRouter、SiliconFlow 等多种模型服务商
-- **Gradle** - 项目构建和依赖管理工具
-- **RESTful API** - 标准化的API接口设计
-
-### 前端
-
-- **React 18** - 现代化前端框架
-- **Vite** - 高性能前端构建工具
-- **CSS3** - 现代化样式设计和动画效果
-- **JavaScript ES6+** - 现代JavaScript语法
-- **响应式设计** - 支持多种设备和屏幕尺寸
+- **React** - 页面与占卜仪式
+- **Vite** - 开发与静态构建
+- **OpenAI 兼容接口** - 浏览器直接请求 OpenRouter 等服务并流式读取解读
 
 ## 快速开始
 
 ### 环境要求
 
-- Java 17+
-- Node.js 16+
-- OpenAI 兼容 API Key（如 OpenRouter、SiliconFlow 等）
+- Node.js 18+
+- 一个 OpenAI 兼容接口的 API Key（如 OpenRouter）
 
-### 安装步骤
+### 安装与启动
 
-1. **克隆项目**
-   ```bash
-   git clone <repository-url>
-   cd tarot-helper
-   ```
+```bash
+git clone <repository-url>
+cd tarot-helper
+npm install
+npm run dev
+```
 
-2. **配置环境变量**
-   
-   设置你的 API Key 环境变量（以 OpenRouter 为例）：
-   
-   **Windows PowerShell:**
-   ```powershell
-   # 永久设置（推荐）
-   [Environment]::SetEnvironmentVariable("OPENROUTER_API_KEY", "你的API Key", "User")
-   
-   # 或临时设置
-   $env:OPENROUTER_API_KEY = "你的API Key"
-   ```
-   
-   **Linux/macOS:**
-   ```bash
-   export OPENROUTER_API_KEY="你的API Key"
-   ```
+打开 `http://localhost:5173`。第一次占卜前，点右上角「填写密钥」，把 API Key 保存在这台浏览器里。接口地址和模型也可以在那里改，默认是 OpenRouter。
 
-3. **启动后端服务**
-   ```bash
-   cd service
-   ./gradlew bootRun
-   ```
-   后端服务将在 `http://localhost:8888` 启动
+### 构建
 
-4. **启动前端服务**
-   ```bash
-   cd web
-   npm install
-   npm run dev
-   ```
-   前端服务将在 `http://localhost:5173` 启动
+```bash
+npm run build
+```
 
-### 访问应用
-
-打开浏览器访问 `http://localhost:5173` 即可使用塔罗牌占卜工具
+产物在 `dist/`，可直接部署到静态站点。
 
 ## 项目结构
 
 ```
 tarot-helper/
-├── README.md
-├── service/             # Spring Boot后端
-│   ├── src/main/java/
-│   ├── src/main/resources/
-│   ├── build.gradle
-│   └── gradlew
-└── web/                 # React前端
-    ├── src/
-    ├── public/
-    ├── package.json
-    └── vite.config.js
+├── index.html
+├── package.json
+├── vite.config.js
+├── public/              # 牌面图片与图标
+└── src/
+    ├── App.jsx
+    ├── data/deck.js     # 78 张牌
+    ├── lib/             # 抽牌、提示词、模型请求、本地密钥
+    └── components/
 ```
-
-## 技术介绍
-
-### LangChain4j
-
-LangChain4j 是一个 Java 版本的 LangChain 框架，用于构建 LLM 应用。它提供了统一的 API 接口，支持多种模型服务商。
-
-本项目使用 LangChain4j 的 OpenAI 兼容模块，可以轻松切换不同的模型服务商：
-
-- **OpenRouter** - 多模型聚合平台，支持 GPT-4、Claude、Gemini、DeepSeek 等
-- **SiliconFlow** - 国内模型聚合平台，支持 GLM、Qwen 等
-- **OpenAI** - 官方 API
-- 其他 OpenAI 兼容的服务
-
-配置示例（application-dev.yml）：
-
-```yaml
-langchain4j:
-  open-ai:
-    chat-model:
-      api-key: ${OPENROUTER_API_KEY}
-      base-url: https://openrouter.ai/api/v1
-      model-name: openai/gpt-4o
-      temperature: 0.7
-      max-tokens: 1000
-```
-
-只需修改 `base-url` 和 `model-name` 即可切换不同的模型服务商。
 
 ## 作者
 
