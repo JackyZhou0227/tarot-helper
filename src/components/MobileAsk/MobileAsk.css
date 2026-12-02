@@ -1,0 +1,104 @@
+.mobile-ask-stage {
+  position: fixed;
+  left: 0;
+  right: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0 1.75rem 8rem;
+  box-sizing: border-box;
+  text-align: center;
+  pointer-events: none;
+}
+
+.mobile-ask-title {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.55rem;
+  margin: 0;
+  color: #ffd700;
+  font-family: 'Cinzel', serif;
+  font-size: 1.65rem;
+  font-weight: 700;
+  line-height: 1.1;
+  letter-spacing: 0.04em;
+}
+
+.mobile-ask-title svg {
+  width: 1.35rem;
+  height: 1.35rem;
+  flex: none;
+}
+
+.mobile-composer {
+  position: fixed;
+  left: 0;
+  right: 0;
+  z-index: 5;
+  padding: 0 0.75rem calc(0.55rem + env(safe-area-inset-bottom));
+}
+
+.mobile-composer.is-keyboard {
+  padding-bottom: 0.45rem;
+}
+
+.mobile-composer-error {
+  margin: 0 0.35rem 0.4rem;
+  color: #ffd7cf;
+  font-size: 0.82rem;
+  text-align: center;
+}
+
+.mobile-composer-bar {
+  display: flex;
+  align-items: flex-end;
+  gap: 0.5rem;
+  min-height: 5.6rem;
+  padding: 0.75rem 0.6rem 0.65rem 1rem;
+  border-radius: 1.35rem;
+  border: 1px solid rgba(255, 215, 0, 0.35);
+  background: rgba(22, 18, 48, 0.94);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.28);
+}
+
+.mobile-composer-bar textarea {
+  flex: 1;
+  min-width: 0;
+  min-height: 4.5rem;
+  max-height: 8rem;
+  margin: 0;
+  padding: 0.15rem 0;
+  border: 0;
+  resize: none;
+  background: transparent;
+  color: #f4ead8;
+  font: inherit;
+  font-size: 1.02rem;
+  line-height: 1.5;
+  outline: none;
+}
+
+.mobile-composer-bar textarea::placeholder {
+  color: rgba(230, 215, 195, 0.45);
+}
+
+.mobile-send {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.15rem;
+  height: 2.15rem;
+  flex: none;
+  border: 0;
+  border-radius: 999px;
+  background: #ffd700;
+  color: #1a1a3a;
+  cursor: pointer;
+}
+
+.mobile-send:disabled {
+  background: rgba(255, 215, 0, 0.28);
+  color: rgba(26, 26, 58, 0.7);
+  cursor: default;
+}

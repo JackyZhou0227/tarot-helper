@@ -1,0 +1,147 @@
+.mobile-reading {
+  width: 100%;
+  max-width: 28rem;
+  margin: 0 auto;
+}
+
+.mobile-card-row {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.7rem;
+  align-items: start;
+}
+
+.mobile-card {
+  min-width: 0;
+  animation: mobile-card-in 0.45s ease both;
+}
+
+@keyframes mobile-card-in {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.mobile-card-flip {
+  position: relative;
+  width: min(100%, 96px);
+  margin: 0 auto;
+  aspect-ratio: 2 / 3.25;
+  transform-style: preserve-3d;
+  transition: transform 0.6s ease;
+}
+
+.mobile-card-flip.is-revealed {
+  transform: rotateY(180deg);
+}
+
+.mobile-card-face {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  border-radius: 8px;
+  backface-visibility: hidden;
+  box-shadow: 0 8px 18px rgba(0, 0, 0, 0.35);
+}
+
+.mobile-card-back {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background:
+    radial-gradient(circle at 50% 50%, rgba(255, 215, 0, 0.18), transparent 58%),
+    linear-gradient(160deg, #3d2b79, #1a1a3a);
+  color: #ffd700;
+  font-size: 1.25rem;
+}
+
+.mobile-card-front {
+  transform: rotateY(180deg);
+  background: #1a1233;
+}
+
+.mobile-card-front img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  display: block;
+}
+
+.mobile-card-front img.is-reversed {
+  transform: rotate(180deg);
+}
+
+.mobile-card-name,
+.mobile-card-orient {
+  margin: 0;
+  text-align: center;
+  line-height: 1.3;
+}
+
+.mobile-card-name {
+  margin-top: 0.4rem;
+  color: #ffd700;
+  font-size: 0.78rem;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.mobile-card-orient {
+  min-height: 1.1em;
+  color: rgba(230, 215, 195, 0.8);
+  font-size: 0.72rem;
+}
+
+.mobile-question {
+  margin: 0.85rem 0 0;
+  padding: 0.55rem 0.75rem;
+  border-radius: 10px;
+  background: rgba(255, 215, 0, 0.08);
+  border: 1px solid rgba(255, 215, 0, 0.22);
+  color: #e6d7c3;
+  font-size: 0.92rem;
+  line-height: 1.45;
+  text-align: center;
+}
+
+.mobile-reading .divination-result-card {
+  margin: 0.75rem 0 0;
+  padding: 0.9rem 0.85rem 1rem;
+}
+
+.mobile-reading .result-header,
+.mobile-reading .result-title {
+  margin-bottom: 0.55rem;
+}
+
+.mobile-reading .result-title {
+  font-size: 1.05rem;
+}
+
+.mobile-reading .loading-container {
+  padding: 0.35rem 0 0.15rem;
+}
+
+.mobile-reading-error {
+  margin-top: 0.75rem;
+}
+
+.mobile-reset {
+  display: block;
+  width: fit-content;
+  margin: 0.9rem auto 0.25rem;
+  padding: 0.55rem 1.3rem;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 215, 0, 0.35);
+  background: linear-gradient(45deg, #8b5a3c, #a0522d);
+  color: #f4ead8;
+  font: inherit;
+  font-size: 0.92rem;
+  cursor: pointer;
+}

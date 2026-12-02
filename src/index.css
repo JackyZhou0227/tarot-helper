@@ -66,17 +66,9 @@ body::before {
 
 .mystical-title {
   font-family: 'Cinzel', serif;
-  font-size: 3.5rem;
   font-weight: 700;
-  background: linear-gradient(45deg, #ffd700, #ffb347, #dda0dd, #87ceeb);
-  background-size: 300% 300%;
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-  background-clip: text;
-  animation: gradientShift 8s ease infinite;
+  color: #ffd700;
   text-align: center;
-  margin: 2rem 0;
-  text-shadow: 0 0 30px rgba(255, 215, 0, 0.5);
 }
 
 .card {

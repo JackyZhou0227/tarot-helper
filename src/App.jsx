@@ -5,8 +5,11 @@ import './App.css';
 
 import StarField from './components/StarField/StarField';
 import QuestionInput from './components/QuestionInput/QuestionInput';
+import MobileAsk from './components/MobileAsk/MobileAsk';
 import CardDisplay from './components/CardDisplay/CardDisplay';
 import DivinationResult from './components/DivinationResult/DivinationResult';
+import MobileReading from './components/MobileReading/MobileReading';
+import { useMediaQuery } from './hooks/useMediaQuery';
 
 import { drawCards } from './lib/draw';
 import { streamDivination } from './lib/divine';
@@ -22,6 +25,7 @@ function App() {
   const [streamingResult, setStreamingResult] = useState('');
   const [drawnCards, setDrawnCards] = useState([]);
   const [error, setError] = useState('');
+  const isMobile = useMediaQuery('(max-width: 768px)');
 
   const sessionRef = useRef(0);
   const abortRef = useRef(null);
@@ -125,21 +129,35 @@ function App() {
   const readingFinished = Boolean(result) && !isLoading && !isStreaming;
 
   return (
-    <div className="App">
+    <div className={`App${showCards ? ' is-reading' : ''}${!showCards && isMobile ? ' is-home' : ''}`}>
       <StarField />
 
+      {isMobile && !showCards && (
+        <MobileAsk
+          question={question}
+          setQuestion={setQuestion}
+          onDrawCards={beginReading}
+          isLoading={isLoading}
+          error={error}
+        />
+      )}
+
+      {!(isMobile && !showCards) && (
       <motion.div
-        initial={{ opacity: 0, y: -50 }}
+        className="title-wrap"
+        initial={{ opacity: 0, y: -24 }}
         animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: 1 }}
+        transition={{ duration: 0.6 }}
       >
-        <h1 className="mystical-title">
-          <Moon className="inline" size={48} />
-          AI塔罗占卜
-          <Star className="inline" size={48} />
+        <h1 className={`mystical-title${isMobile && showCards ? ' is-compact' : ''}`}>
+          <Moon aria-hidden="true" />
+          <span>AI塔罗占卜</span>
+          <Star aria-hidden="true" />
         </h1>
       </motion.div>
+      )}
 
+      {!(isMobile && !showCards) && (
       <motion.div
         className="container mx-auto px-4 max-w-4xl"
         initial={{ opacity: 0 }}
@@ -156,6 +174,19 @@ function App() {
             />
             {error && <p className="ritual-error">{error}</p>}
           </>
+        ) : isMobile ? (
+          <MobileReading
+            cards={drawnCards}
+            revealedCards={revealedCards}
+            question={question}
+            isLoading={isLoading}
+            isStreaming={isStreaming}
+            result={result}
+            streamingResult={streamingResult}
+            error={error}
+            canReset={readingFinished || Boolean(error)}
+            onReset={resetDivination}
+          />
         ) : (
           <div>
             <CardDisplay
@@ -193,6 +224,7 @@ function App() {
           </div>
         )}
       </motion.div>
+      )}
     </div>
   );
 }
