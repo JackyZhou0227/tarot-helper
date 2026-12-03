@@ -87,9 +87,9 @@ export default function MobileAsk({ question, setQuestion, onDrawCards, isLoadin
         }}
       >
         <h1 className="mobile-ask-title">
-          <Moon aria-hidden="true" />
+          <i className="title-glyph" aria-hidden="true"><Moon /></i>
           <span>AI塔罗占卜</span>
-          <Star aria-hidden="true" />
+          <i className="title-glyph" aria-hidden="true"><Star /></i>
         </h1>
       </div>
 

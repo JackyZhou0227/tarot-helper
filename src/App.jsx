@@ -129,7 +129,21 @@ function App() {
   const readingFinished = Boolean(result) && !isLoading && !isStreaming;
 
   return (
-    <div className={`App${showCards ? ' is-reading' : ''}${!showCards && isMobile ? ' is-home' : ''}`}>
+    <div className={`App${showCards ? ' is-reading' : ' is-home'}`}>
+      <svg className="title-flow-defs" aria-hidden="true" focusable="false">
+        <defs>
+          <linearGradient id="title-flow" x1="0" y1="0" x2="1" y2="1">
+            <stop stopColor="#ffd700"><animate attributeName="offset" values="-1.4;0;-1.4" dur="8s" repeatCount="indefinite" /></stop>
+            <stop stopColor="#ffb347"><animate attributeName="offset" values="-1.05;0.35;-1.05" dur="8s" repeatCount="indefinite" /></stop>
+            <stop stopColor="#dda0dd"><animate attributeName="offset" values="-0.7;0.7;-0.7" dur="8s" repeatCount="indefinite" /></stop>
+            <stop stopColor="#87ceeb"><animate attributeName="offset" values="-0.35;1.05;-0.35" dur="8s" repeatCount="indefinite" /></stop>
+            <stop stopColor="#ffd700"><animate attributeName="offset" values="0;1.4;0" dur="8s" repeatCount="indefinite" /></stop>
+            <stop stopColor="#ffb347"><animate attributeName="offset" values="0.35;1.75;0.35" dur="8s" repeatCount="indefinite" /></stop>
+            <stop stopColor="#dda0dd"><animate attributeName="offset" values="0.7;2.1;0.7" dur="8s" repeatCount="indefinite" /></stop>
+            <stop stopColor="#87ceeb"><animate attributeName="offset" values="1.05;2.45;1.05" dur="8s" repeatCount="indefinite" /></stop>
+          </linearGradient>
+        </defs>
+      </svg>
       <StarField />
 
       {isMobile && !showCards && (
@@ -150,9 +164,9 @@ function App() {
         transition={{ duration: 0.6 }}
       >
         <h1 className={`mystical-title${isMobile && showCards ? ' is-compact' : ''}`}>
-          <Moon aria-hidden="true" />
+          <i className="title-glyph" aria-hidden="true"><Moon /></i>
           <span>AI塔罗占卜</span>
-          <Star aria-hidden="true" />
+          <i className="title-glyph" aria-hidden="true"><Star /></i>
         </h1>
       </motion.div>
       )}

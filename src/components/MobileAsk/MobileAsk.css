@@ -25,10 +25,18 @@
   letter-spacing: 0.04em;
 }
 
-.mobile-ask-title svg {
+.mobile-ask-title > span {
+  background: linear-gradient(45deg, #ffd700, #ffb347, #dda0dd, #87ceeb);
+  background-size: 300% 300%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  animation: gradientShift 8s ease infinite;
+}
+
+.mobile-ask-title .title-glyph {
   width: 1.35rem;
   height: 1.35rem;
-  flex: none;
 }
 
 .mobile-composer {
